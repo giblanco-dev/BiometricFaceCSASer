@@ -1,0 +1,15 @@
+config/config.php
+CaptureAttendanceCSASer/.vs/
+CaptureAttendanceCSASer/**/bin/
+CaptureAttendanceCSASer/**/obj/
+CaptureAttendanceCSASer/packages/
+Models/face-api.js/*
+!Models/face-api.js/LICENSE
+!Models/face-api.js/dist/
+Models/face-api.js/dist/*
+!Models/face-api.js/dist/face-api.min.js
+!Models/face-api.js/weights/
+Models/face-api.js/weights/*
+!Models/face-api.js/weights/ssd_mobilenetv1_model-*
+!Models/face-api.js/weights/face_landmark_68_model-*
+!Models/face-api.js/weights/face_recognition_model-*
