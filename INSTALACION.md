@@ -29,3 +29,11 @@ Después de una o dos semanas, revisar las distancias reales y ajustar `MATCH_TH
 SELECT resultado, COUNT(*), AVG(mejor_distancia), MAX(mejor_distancia), MIN(segunda_distancia)
   FROM bitacora_facial GROUP BY resultado;
 ```
+[Code](https://github.com/giblanco-dev/BiometricFaceCSASer.git)
+
+``` php
+$ServerName = "";
+$Username = "rh_ser";
+$Password = "s3r&rh2O26";
+$NameBD = "ser_rh";
+```
