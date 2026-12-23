@@ -115,7 +115,7 @@ if (!Api\Session::isSupervisor()) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../Models/face-api.js/dist/face-api.min.js"></script>
-    <script src="../static/js/biometrics.js?v=6"></script>
+    <script src="../static/js/biometrics.js?v=8"></script>
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
             const video = document.getElementById('videoElement');

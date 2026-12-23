@@ -6,8 +6,8 @@ const ENROLL_MIN_SCORE = 0.9;
 const ENROLL_MIN_FACE_RATIO = 0.2;
 
 const VERIFY_FRAMES = 3;
-const VERIFY_FRAME_DELAY_MS = 150;
-const VERIFY_MAX_ATTEMPTS = 8;
+const VERIFY_FRAME_DELAY_MS = 200;
+const VERIFY_MAX_ATTEMPTS = 20;
 const VERIFY_MIN_SCORE = 0.8;
 const VERIFY_MIN_FACE_RATIO = 0.15;
 
@@ -149,14 +149,18 @@ async function verifyAndRegisterAttendance(videoElement, inOut, buttonElement, s
         clearTimeout(statusElement.timeoutId);
     }
 
-    statusElement.innerText = "Detectando rostro...";
+    statusElement.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Detectando rostro... Mire de frente a la cámara.';
     statusElement.className = "mt-3 alert alert-info";
     buttonElement.disabled = true;
+    // Ceder un frame para que el mensaje se pinte antes de la primera detección,
+    // que puede bloquear el hilo principal mientras arranca el modelo.
+    await new Promise(resolve => requestAnimationFrame(resolve));
 
     // Se toman varios cuadros consecutivos; el servidor los promedia para que
     // una sola imagen movida o mal iluminada no decida la identidad.
     const descriptors = [];
     let lastProblem = "No se detectó rostro.";
+    let sawFace = false;
     for (let attempt = 1; attempt <= VERIFY_MAX_ATTEMPTS && descriptors.length < VERIFY_FRAMES; attempt++) {
         const detection = await faceapi.detectSingleFace(videoElement, getDetectorOptions())
             .withFaceLandmarks()
@@ -164,8 +168,14 @@ async function verifyAndRegisterAttendance(videoElement, inOut, buttonElement, s
 
         const problem = checkDetectionQuality(detection, videoElement, VERIFY_MIN_SCORE, VERIFY_MIN_FACE_RATIO);
         if (problem) {
-            lastProblem = problem;
+            // Un aviso de calidad (luz, distancia) orienta más que "no se detectó",
+            // así que no se reemplaza por un cuadro vacío posterior.
+            if (detection || !sawFace) {
+                lastProblem = problem;
+            }
+            sawFace = sawFace || !!detection;
         } else {
+            sawFace = true;
             descriptors.push(Array.from(detection.descriptor));
         }
 
@@ -212,5 +222,5 @@ async function verifyAndRegisterAttendance(videoElement, inOut, buttonElement, s
     statusElement.timeoutId = setTimeout(() => {
         statusElement.innerText = "";
         statusElement.className = "";
-    }, 5000);
+    }, 10000);
 }

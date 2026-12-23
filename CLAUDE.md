@@ -55,6 +55,7 @@ El JavaScript decide el mensaje por las banderas del JSON: `success`, `warning` 
 
 - El esquema se cambia con scripts en `bd/`, compatibles con MySQL 8 y MariaDB 10.4.
 - Ser-RH usa `estatus = 0` para activo y guarda contraseñas en texto plano.
+- El kiosco (`attendance_view.php`) usa Materialize 1.0 y Material Icons copiados de Ser-RH en `static/vendor/`, sin CDN: el kiosco puede no tener internet. El enrolamiento sigue en Bootstrap. `biometrics.js` es compartido y pone clases de Bootstrap (`alert alert-*`, `spinner-border`), que `main_attendance_view.css` define por su cuenta.
 - Al modificar `biometrics.js`, subir `?v=N` en `attendance_view.php` y `enroll_view.php`: los kioscos guardan el JS en caché.
 - `PDO::ATTR_EMULATE_PREPARES` es `false`: un placeholder con nombre no puede repetirse en una consulta.
 - `bd/03_usuario_kiosco.sql` da permisos por columna: si una consulta usa una columna nueva de `colaborador`, hay que agregarla ahí.
