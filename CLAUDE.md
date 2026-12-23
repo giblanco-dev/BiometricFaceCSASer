@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Módulo de asistencia por reconocimiento facial para la clínica Ser (30-35 colaboradores). Un kiosco web registra Entrada / Salida / Salida Comida / Regreso Comida en la base de Ser-RH (`ser_rh`), y unas pantallas para supervisores enrolan rostros. PHP 8.1 nativo (sin Composer, framework ni autoloader), PDO/MySQL y face-api.js en el navegador. Se adaptó de un sistema de Santa Fe (SICAVP).
 
-Convive con `CaptureAttendanceCSASer/`, el programa de escritorio de la huella (C#, .NET Framework 4.7.2, WinForms, DigitalPersona One Touch SDK), que escribe en la misma tabla de asistencia. Solo compila en Windows.
+Convive con `CaptureAttendanceCSASerV2/`, el programa de escritorio de la huella (C#, .NET Framework 4.7.2, WinForms, DigitalPersona One Touch SDK), instalado en el mismo kiosco. Escribe en la misma tabla con las mismas reglas: `AttendanceService.cs` replica `api/AttendanceService.php`, así que un cambio de reglas va en ambos. No pide contraseña; la conexión está en `conexion.config` (fuera de git). Se compila en Windows con Visual Studio 2022.
 
 ## Comandos
 
@@ -40,10 +40,10 @@ La cámara (`getUserMedia`) solo funciona en HTTPS o `localhost`; por eso el kio
 
 `asistencia_colaborador` mezcla dos orígenes:
 
-- Facial: `origen = 'FACIAL'` y `tipo_movimiento` 1 Entrada, 2 Salida, 3 Salida comida, 4 Regreso comida. El índice único `uq_empleado_fecha_tipo` impide repetir un tipo en el día.
-- Huella: `origen = 'HUELLA'` y `tipo_movimiento` NULL, por los valores por omisión de la tabla. No hay límite por día.
+- `origen` es `FACIAL` o `HUELLA`, y `tipo_movimiento` 1 Entrada, 2 Salida, 3 Salida comida, 4 Regreso comida. El índice único `uq_empleado_fecha_tipo` impide repetir un tipo en el día, aunque se use el otro medio.
+- Las checadas de la versión anterior del programa de huella tienen `tipo_movimiento` NULL y no tenían límite por día.
 
-El reporte de Ser-RH (`../Ser-RH/app/supervisor/process/clasifica_checadas.php`) usa el tipo cuando existe y deduce las de huella por orden. Al cambiar los tipos hay que ajustar ambos lados.
+El reporte de Ser-RH (`../Ser-RH/app/supervisor/process/clasifica_checadas.php`) usa el tipo cuando existe y deduce por orden las que no lo tienen. Al cambiar los tipos hay que ajustar ambos lados.
 
 Todavía no hay horarios, tolerancias, retardos ni faltas.
 

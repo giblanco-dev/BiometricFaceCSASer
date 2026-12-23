@@ -19,7 +19,8 @@ class AttendanceException extends Exception
 /**
  * Registra checadas faciales en asistencia_colaborador (base de Ser-RH).
  *
- * La huella escribe en la misma tabla sin tipo de movimiento (NULL). Aún no hay
+ * El programa de huella (CaptureAttendanceCSASerV2/.../AttendanceService.cs) escribe en la
+ * misma tabla con estas mismas reglas: si cambia una, cambiar ambas. Aún no hay
  * horarios ni tolerancias: solo se guarda la hora del servidor de base de datos.
  */
 class AttendanceService
@@ -66,8 +67,8 @@ class AttendanceService
     }
 
     /**
-     * Hay Salida Comida facial, o bien checadas de huella que podrían serlo: como no
-     * tienen tipo, se acepta si ya hay al menos dos movimientos (entrada y otro más).
+     * Hay Salida Comida, o bien checadas sin tipo (de la versión anterior del programa de
+     * huella) que podrían serlo: se acepta si ya hay al menos dos movimientos (entrada y otro más).
      */
     private function mayHaveLeftForLunch(int $employeeId): bool
     {

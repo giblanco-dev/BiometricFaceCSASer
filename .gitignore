@@ -1,8 +1,9 @@
 config/config.php
-CaptureAttendanceCSASer/.vs/
-CaptureAttendanceCSASer/**/bin/
-CaptureAttendanceCSASer/**/obj/
-CaptureAttendanceCSASer/packages/
+CaptureAttendanceCSASerV2/.vs/
+CaptureAttendanceCSASerV2/**/bin/
+CaptureAttendanceCSASerV2/**/obj/
+CaptureAttendanceCSASerV2/packages/
+CaptureAttendanceCSASerV2/**/conexion.config
 Models/face-api.js/*
 !Models/face-api.js/LICENSE
 !Models/face-api.js/dist/

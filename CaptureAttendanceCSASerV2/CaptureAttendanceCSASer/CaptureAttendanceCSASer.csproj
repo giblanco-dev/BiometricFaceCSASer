@@ -12,6 +12,8 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <ApplicationIcon>Recursos\ser.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -114,25 +116,27 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CaptureForm.cs">
+    <Compile Include="AttendanceService.cs" />
+    <Compile Include="FingerprintReader.cs" />
+    <Compile Include="KioskForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="CaptureForm.Designer.cs">
-      <DependentUpon>CaptureForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <Compile Include="Log.cs" />
+    <Compile Include="Movement.cs" />
+    <Compile Include="MovementButton.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="CaptureForm.resx">
-      <DependentUpon>CaptureForm.cs</DependentUpon>
+    <Compile Include="Theme.cs" />
+    <EmbeddedResource Include="Recursos\logo_ser.png">
+      <LogicalName>logo_ser.png</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <EmbeddedResource Include="Recursos\MaterialIcons-Regular.ttf">
+      <LogicalName>MaterialIcons.ttf</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Recursos\ser.ico">
+      <LogicalName>ser.ico</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -156,6 +160,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="app.manifest" />
+    <None Include="conexion.example.config" />
+    <None Include="conexion.config" Condition="Exists('conexion.config')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
